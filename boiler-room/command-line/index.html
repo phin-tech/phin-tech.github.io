@@ -84,7 +84,7 @@
 <div class="layout">
   <nav class="side" aria-label="Boiler Room docs">
     <h2>Boiler Room</h2>
-    <p class="version">v0.7.2 · 2026-11-17</p>
+    <p class="version">v0.7.3 · 2026-11-28</p>
     <ul>
     
       <li><a href="../">Boiler Room</a>
@@ -114,7 +114,7 @@
       </li>
     
     </ul>
-    <a class="get" href="https://apps.phin.tech/boiler-room/boiler-room-0.7.2.zip">Download v0.7.2</a>
+    <a class="get" href="https://apps.phin.tech/boiler-room/boiler-room-0.7.3.zip">Download v0.7.3</a>
   </nav>
   <article>
     <h1>The command line and agents</h1>
@@ -145,6 +145,7 @@ boiler-room new aws-case case=1234      # a Job from a Template
 boiler-room schedule aws-case-1234 3h   # or a cron line in quotes
 boiler-room pause aws-case-1234         # and resume; stop &lt;run&gt;
 boiler-room archive aws-case-1234       # put a Job away, file and Runs kept; unarchive brings it back
+boiler-room backfill ci-p95 --from 7d   # fill in a Gauge's past; see Backfilling a Gauge in Jobs
 boiler-room answer 3 yes                # a question
 boiler-room submit --every 30s -- gh pr checks 123
 </code></pre>
@@ -156,7 +157,7 @@ first; the workflow looks for <code>~/.local/bin/boiler-room</code>, then the ap
 <code>boiler_room</code> overrides both. It opens the app through <code>boiler-room://dashboard</code>, <code>…://new</code> and <code>…://job/&lt;id&gt;</code>; running a
 Job is the command line's, never a link's, as a web page can open a link.</p>
 <h2 id="from-a-script">From a Script <a class="header-anchor" href="#from-a-script">#</a></h2>
-<p>Inside a Run, a Script reports with <code>notify</code>, <code>changed</code>, <code>unchanged</code>, <code>value</code>, <code>report</code>, <code>progress</code> and <code>step</code>, and
+<p>Inside a Run, a Script reports with <code>notify</code>, <code>changed</code>, <code>unchanged</code>, <code>value</code> (<code>value --at</code> in a backfill), <code>report</code>, <code>progress</code> and <code>step</code>, and
 asks with <code>ask</code>, <code>confirm</code>, <code>wait</code> and <code>choose</code> (<a href="../being-told/">Being told</a>); <code>gum file</code> and <code>gum table</code> ask for a path or a row
 (the Python and JavaScript libraries have <code>file</code> and <code>table</code> too, below). Outside a Run they refuse, unless given <code>--job</code> to try a
 Script by hand.</p>
@@ -176,7 +177,8 @@ const br = await import(pathToFileURL(process.env.BOILER_ROOM_JS).href);
 await br.step(&quot;Check the case&quot;);
 await br.value(&quot;status&quot;, &quot;Pending AWS&quot;, { tone: &quot;warn&quot;, icon: &quot;clock&quot; });
 </code></pre>
-<p>Both have <code>notify</code>, <code>changed</code>, <code>unchanged</code>, <code>value</code> (with its Gauge look), <code>report</code>, <code>progress</code>, <code>step</code>, <code>again</code>,
+<p>Both have <code>notify</code>, <code>changed</code>, <code>unchanged</code>, <code>value</code> (with its Gauge look), <code>points</code> and <code>backfill</code> (for <a href="../jobs/#backfilling-a-gauge">a
+backfill's Run</a>), <code>report</code>, <code>progress</code>, <code>step</code>, <code>again</code>,
 <code>ask</code>, <code>confirm</code>, <code>wait</code>, <code>choose</code>, <code>file</code> and <code>table</code>, and <code>param</code>, <code>state_dir</code>, <code>job</code> and <code>forced</code> for where the
 Script is (<code>param</code>, <code>stateDir</code>, <code>job</code>, <code>forced</code> in JavaScript, where each call is awaited). In a Run, Python's
 <code>import boiler_room</code> just works, and <code>$BOILER_ROOM_JS</code> names the JavaScript file. Outside a Run the report calls
@@ -187,7 +189,7 @@ Script can declare the library in its own header, or you can try one with
 Script as <code>boiler-room.mjs</code>.</p>
 <h2 id="agents">Agents <a class="header-anchor" href="#agents">#</a></h2>
 <p><code>boiler-room mcp</code> is an MCP server, for Claude Code or any agent: it lists and reads Jobs, Runs and Templates, makes
-Jobs, runs them, changes schedules, hands over Errands and waits for them, and answers questions (never a hidden one).
+Jobs, runs them (<code>run_job</code>), backfills a Gauge's history (<code>backfill_job</code>), changes schedules, hands over Errands and waits for them, and answers questions (never a hidden one).
 Tools that change something say so. To add it to Claude Code:</p>
 <pre><code class="language-sh">claude mcp add boiler-room -- boiler-room mcp
 </code></pre>

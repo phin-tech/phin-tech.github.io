@@ -84,7 +84,7 @@
 <div class="layout">
   <nav class="side" aria-label="Boiler Room docs">
     <h2>Boiler Room</h2>
-    <p class="version">v0.7.2 · 2026-11-17</p>
+    <p class="version">v0.7.3 · 2026-11-28</p>
     <ul>
     
       <li><a href="../">Boiler Room</a>
@@ -104,7 +104,7 @@
     
       <li><a href="../jobs/" aria-current="page">Jobs</a>
       
-        <ul class="toc"><li class="l2"><a href="#a-job-file">A Job file</a></li><li class="l2"><a href="#what-it-runs-in">What it runs in</a></li><li class="l2"><a href="#code-in-the-job-file">Code in the Job file</a></li><li class="l2"><a href="#what-changed">What changed</a></li><li class="l2"><a href="#many-gauges-from-one-run">Many Gauges from one Run</a></li><li class="l2"><a href="#templates">Templates</a></li></ul>
+        <ul class="toc"><li class="l2"><a href="#a-job-file">A Job file</a></li><li class="l2"><a href="#what-it-runs-in">What it runs in</a></li><li class="l2"><a href="#code-in-the-job-file">Code in the Job file</a></li><li class="l2"><a href="#what-changed">What changed</a></li><li class="l2"><a href="#many-gauges-from-one-run">Many Gauges from one Run</a></li><li class="l2"><a href="#backfilling-a-gauge">Backfilling a Gauge</a></li><li class="l2"><a href="#templates">Templates</a></li></ul>
       </li>
     
       <li><a href="../other-macs/">Other Macs</a>
@@ -114,7 +114,7 @@
       </li>
     
     </ul>
-    <a class="get" href="https://apps.phin.tech/boiler-room/boiler-room-0.7.2.zip">Download v0.7.2</a>
+    <a class="get" href="https://apps.phin.tech/boiler-room/boiler-room-0.7.3.zip">Download v0.7.3</a>
   </nav>
   <article>
     <h1>Jobs</h1>
@@ -139,7 +139,7 @@ host = &quot;pty&quot;                    # where it runs: see Terminals
 </code></pre>
 <p>A new Job runs at once, then on its schedule. A Mac asleep runs nothing; at wake, a Job that missed its time runs
 once, not once for each time it missed.</p>
-<p><img src="https://apps.phin.tech/boiler-room/docs/media/schedule.png?v=0.7.2" alt="Change Schedule, with the next three times it would run" /></p>
+<p><img src="https://apps.phin.tech/boiler-room/docs/media/schedule.png?v=0.7.3" alt="Change Schedule, with the next three times it would run" /></p>
 <p>Pause a Job, or start it again, with its switch in the window's list (or ⌘P). Change its schedule from the window
 (⇧⌘S, or click the schedule under its name), with <code>boiler-room schedule aws-case-1234 &quot;0 9 * * mon-fri&quot;</code>, or in its
 file. The window and the command line change only that line and keep your comments.</p>
@@ -256,6 +256,41 @@ the query itself breaks. Runs and Gauges are kept either way. A Script that does
 its own Run history, make a Job for each from a <a href="#templates">Template</a> instead, and put the Jobs' Gauges on one page.
 A Job's Gauges are let in once, for the whole Job, so a service that first appears in a later Run shows up on its own.
 <a href="../examples/#many-gauges-from-one-query">Examples</a> has a full one.</p>
+<h2 id="backfilling-a-gauge">Backfilling a Gauge <a class="header-anchor" href="#backfilling-a-gauge">#</a></h2>
+<p>A Gauge charts what each Run gave it, so a new Job starts with an empty chart. When what the Script reads keeps its own
+history (New Relic, Datadog, Prometheus), a backfill fills the chart in. You don't need one: leave it out and the chart
+builds up as the Job runs.</p>
+<pre><code class="language-sh">boiler-room backfill checkout-p95 --from 7d          # the last week, up to now
+boiler-room backfill checkout-p95 --from 2026-11-01T00:00:00Z --to 2026-11-08T00:00:00Z --wait
+</code></pre>
+<p>That runs the Job once, in a Run of its own, whose Script is told the time to fill in: <code>BOILER_ROOM_BACKFILL=1</code>,
+<code>BOILER_ROOM_FROM</code> and <code>BOILER_ROOM_TO</code> (RFC 3339). The Script asks the service for the whole of it in one query, and
+reports a Value for each moment with <code>--at</code>:</p>
+<pre><code class="language-sh">./query.sh &quot;SELECT average(duration) FROM Transaction SINCE '$BOILER_ROOM_FROM' UNTIL '$BOILER_ROOM_TO' TIMESERIES 1 hour&quot; \
+  | jq -r '.[] | &quot;\(.time) \(.avg)&quot;' | while read -r at ms; do
+      boiler-room value checkout-p95 &quot;$ms&quot; --at &quot;$at&quot;
+    done
+</code></pre>
+<p>From Python, <code>points</code> sends them all at once, and <code>backfill()</code> is the window, or <code>None</code> in a Run on its schedule:</p>
+<pre><code class="language-python">import boiler_room as br
+
+if window := br.backfill():
+    br.points(&quot;checkout-p95&quot;, [(row[&quot;time&quot;], row[&quot;avg&quot;]) for row in query(*window)])
+else:
+    br.value(&quot;checkout-p95&quot;, latest(), max=500, warn_above=300, bad_above=450)
+</code></pre>
+<p>(<code>points</code> and <code>backfill</code> are the same in JavaScript, with a <code>Date</code> or text for each time.) A Script that never looks for
+<code>BOILER_ROOM_BACKFILL</code> just runs as usual, so a Job needs a branch like the one above before it can be backfilled.</p>
+<ul>
+<li><strong>A moment that already has a Value is replaced</strong>, so running a backfill again corrects the first one.</li>
+<li><strong>Only moments from <code>--from</code> to <code>--to</code> are accepted.</strong> The Daemon refuses any other, and only a backfill's Run may
+report one, so a Script can't rewrite the rest of a Gauge's history.</li>
+<li><strong>A backfill is no Change.</strong> It's compared with nothing, isn't what the next Run is compared with, doesn't move the
+Job's schedule, and tells you nothing.</li>
+<li><strong>A point has no look of its own.</strong> Give the Gauge its look in a Run's own Value (or the Job's <code>[gauges.x]</code>); the
+history shows for a Gauge some Run has already given, and each past point's tone comes from its thresholds.</li>
+<li><strong>Agents</strong> can do it with the <code>backfill_job</code> tool.</li>
+</ul>
 <h2 id="templates">Templates <a class="header-anchor" href="#templates">#</a></h2>
 <p>A Template is a Job with blanks, in <code>~/.config/boiler-room/templates/</code>:</p>
 <pre><code class="language-toml"># templates/aws-case.toml
@@ -267,7 +302,7 @@ every = &quot;3h&quot;
 case = { about = &quot;The support case's ID&quot; }
 profile = { about = &quot;The AWS profile&quot;, default = &quot;work&quot; }
 </code></pre>
-<p><img src="https://apps.phin.tech/boiler-room/docs/media/new-job.png?v=0.7.2" alt="New Job from a Template: its Params, each with what it's for" /></p>
+<p><img src="https://apps.phin.tech/boiler-room/docs/media/new-job.png?v=0.7.3" alt="New Job from a Template: its Params, each with what it's for" /></p>
 <p>Make a Job from it in the window (⌘N), with <code>boiler-room new aws-case case=1234</code>, or run it once without a Job:
 <code>boiler-room run aws-case case=9999 --wait</code>. A value filled into <code>run</code> is always quoted for the shell, so whatever's
 typed stays one word. A <code>script</code>, <code>runner</code> or <code>runner_args</code> in a Template is never filled in at all; the script reads
