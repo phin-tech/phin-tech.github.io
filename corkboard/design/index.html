@@ -84,7 +84,7 @@
 <div class="layout">
   <nav class="side" aria-label="Corkboard docs">
     <h2>Corkboard</h2>
-    <p class="version">v0.2.5 · 2026-11-19</p>
+    <p class="version">v0.2.6 · 2026-11-29</p>
     <ul>
     
       <li><a href="../">Corkboard</a>
@@ -108,13 +108,16 @@
       <li><a href="../adr/0006-stickies-are-files-not-issues/">Stickies are Markdown files in a folder of yours, not Issues or an Account&#39;s</a>
       </li>
     
+      <li><a href="../adr/0007-notebooks-are-plain-file-accounts/">A Notebook is an Account kept as plain files in a folder on this Mac</a>
+      </li>
+    
       <li><a href="../design/" aria-current="page">Corkboard&#39;s design</a>
       
         <ul class="toc"><li class="l2"><a href="#what-its-for">What it&#39;s for</a></li><li class="l2"><a href="#keys">Keys</a></li><li class="l2"><a href="#places">Places</a></li><li class="l2"><a href="#modes">Modes</a></li><li class="l2"><a href="#all-issues-and-home">All Issues and Home</a></li><li class="l2"><a href="#filters-and-search">Filters and Search</a></li><li class="l2"><a href="#capture">Capture</a></li><li class="l2"><a href="#welcome-and-the-tour">Welcome and the tour</a></li><li class="l2"><a href="#stickies">Stickies</a></li><li class="l2"><a href="#writing">Writing</a></li><li class="l2"><a href="#verbs">Verbs</a></li><li class="l2"><a href="#changes-and-sync">Changes and sync</a></li><li class="l2"><a href="#accounts-and-signing-in">Accounts and signing in</a></li><li class="l2"><a href="#agents">Agents</a></li><li class="l2"><a href="#shipping">Shipping</a></li></ul>
       </li>
     
     </ul>
-    <a class="get" href="https://apps.phin.tech/corkboard/corkboard-0.2.5.zip">Download v0.2.5</a>
+    <a class="get" href="https://apps.phin.tech/corkboard/corkboard-0.2.6.zip">Download v0.2.6</a>
   </nav>
   <article>
     <h1>Corkboard&#39;s design</h1>
@@ -197,7 +200,7 @@ opens on, and <code>g h</code> goes back to. A filter also asks Linear for the s
 is downloaded.</p>
 <h2 id="filters-and-search">Filters and Search <a class="header-anchor" href="#filters-and-search">#</a></h2>
 <p>The typecase filter bar, read as Microfiche's <code>:linear</code> query is: <code>@me project:Website,Billing +bug -priority:low status:&quot;In Progress&quot; due:&lt;fri</code>. Built so far: <code>+label</code> (or <code>label:</code>), <code>state:</code> (<code>status:</code>), <code>is:started</code>,
-<code>priority:</code> (<code>p:</code>), <code>project:</code> (<code>in:</code>), <code>team:</code>, <code>cycle:</code> (a number or name, <code>current</code> or <code>none</code>), <code>estimate:</code> (points, with <code>&lt;</code> and <code>&gt;</code>, or <code>none</code>), <code>due:</code>, <code>created:</code> and <code>updated:</code> with <code>&lt;</code> and <code>&gt;</code> (<code>created:&lt;-6m</code>), <code>-</code> before any to leave it out, and words
+<code>priority:</code> (<code>p:</code>), <code>project:</code> (<code>in:</code>), <code>team:</code>, <code>account:</code>, <code>cycle:</code> (a number or name, <code>current</code> or <code>none</code>), <code>estimate:</code> (points, with <code>&lt;</code> and <code>&gt;</code>, or <code>none</code>), <code>due:</code>, <code>created:</code> and <code>updated:</code> with <code>&lt;</code> and <code>&gt;</code> (<code>created:&lt;-6m</code>), <code>-</code> before any to leave it out, and words
 over the identifier, title and description. It reads only the Local copy, so it never waits on Linear. Saved Searches keep a Filter by name, as
 its text, in the settings file; <code>+</code> saves what's shown, ⌘1 to ⌘9 bring the first nine back, and My Issues clears the
 Filter. Link keys are named from the Issue's side and are fixed for now: <code>is:blocked</code>,
@@ -290,8 +293,11 @@ Link made here waits as <code>local-&lt;Change&gt;</code> until Linear gives it 
 (&quot;6 changes waiting&quot;), taken back with a toast if Linear refuses. The last write wins on each field. <code>u</code> undoes your
 last edit, a bulk one included, by queuing the opposite Changes.</p>
 <h2 id="accounts-and-signing-in">Accounts and signing in <a class="header-anchor" href="#accounts-and-signing-in">#</a></h2>
-<p>Several Accounts (ADR 0003), each a personal API key kept in the Keychain, with the Teams to follow and a default Team
-for Captures, chosen in Settings. Lists and Searches can span the Accounts of one Source, never two Sources; Links can't span Accounts.</p>
+<p>Several Accounts (ADR 0003): Linear workspaces (each a personal API key kept in the Keychain), Microfiche folders
+(ADR 0004), and <strong>Notebooks</strong> of your own on this Mac (ADR 0007), kept as TOML and Markdown files under
+<code>~/.config/corkboard/notebooks/&lt;slug&gt;</code> or in a folder such as a repository's <code>.corkboard/</code> (<code>corkboard init</code>). Linear
+Accounts and Notebooks share Corkboard's words and lists, narrowed by <code>account:</code> or <code>team:</code> when wanted; Links never
+span Accounts.</p>
 <h2 id="agents">Agents <a class="header-anchor" href="#agents">#</a></h2>
 <p>An MCP server (<code>corkboard mcp</code>) in the first version, over the Local copy: search, read, link, Nest, move into a
 Project, Capture. Lists sort by when Issues were made or last changed, and each Issue says both. An Issue's history
@@ -316,7 +322,7 @@ sends Corkboard's prompts, and <code>[[prompts]]</code> in the settings file add
 v0.5.0 with SQLite, the <code>corkboard:</code> URL scheme, the menu bar extra, Open at login and the command line.</p>
 
     <nav class="pager" aria-label="Pages">
-      <span><a href="../adr/0006-stickies-are-files-not-issues/"><small>Previous</small>Stickies are Markdown files in a folder of yours, not Issues or an Account&#39;s</a></span>
+      <span><a href="../adr/0007-notebooks-are-plain-file-accounts/"><small>Previous</small>A Notebook is an Account kept as plain files in a folder on this Mac</a></span>
       <span></span>
     </nav>
   </article>
