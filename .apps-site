@@ -20,6 +20,7 @@ corkboard/adr/0004-a-microfiche-folder-is-an-account/index.html
 corkboard/adr/0005-changes-reach-projects-and-milestones/index.html
 corkboard/adr/0006-stickies-are-files-not-issues/index.html
 corkboard/adr/0007-notebooks-are-plain-file-accounts/index.html
+corkboard/adr/0008-a-notebook-keeps-stickies-beside-its-issues/index.html
 corkboard/design/index.html
 corkboard/index.html
 index.html

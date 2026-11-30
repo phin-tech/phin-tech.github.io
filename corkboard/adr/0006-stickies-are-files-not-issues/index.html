@@ -84,7 +84,7 @@
 <div class="layout">
   <nav class="side" aria-label="Corkboard docs">
     <h2>Corkboard</h2>
-    <p class="version">v0.2.7 · 2026-11-29</p>
+    <p class="version">v0.2.8 · 2026-11-29</p>
     <ul>
     
       <li><a href="../../">Corkboard</a>
@@ -113,17 +113,21 @@
       <li><a href="../../adr/0007-notebooks-are-plain-file-accounts/">A Notebook is an Account kept as plain files in a folder on this Mac</a>
       </li>
     
+      <li><a href="../../adr/0008-a-notebook-keeps-stickies-beside-its-issues/">A Notebook keeps Stickies beside its Issues, and a Sticky still isn&#39;t an Issue</a>
+      </li>
+    
       <li><a href="../../design/">Corkboard&#39;s design</a>
       </li>
     
     </ul>
-    <a class="get" href="https://apps.phin.tech/corkboard/corkboard-0.2.7.zip">Download v0.2.7</a>
+    <a class="get" href="https://apps.phin.tech/corkboard/corkboard-0.2.8.zip">Download v0.2.8</a>
   </nav>
   <article>
     <h1>Stickies are Markdown files in a folder of yours, not Issues or an Account&#39;s</h1>
     <hr />
 <h2 id="status-accepted">status: accepted <a class="header-anchor" href="#status-accepted">#</a></h2>
 <h1>Stickies are Markdown files in a folder of yours, not Issues or an Account's</h1>
+<p>A Notebook may keep Stickies too, since 0008, which replaces what's said here of where they're kept.</p>
 <p>A Sticky is a note of yours that isn't Linear's: a Markdown file in a folder chosen in Settings, its colour and
 Labels in a YAML header as other note apps write them. It isn't an Issue, so it has none of an Issue's state, Team or
 dates, and 0002's model doesn't stretch to it; and nothing syncs it, so the folder belongs to no Account, as 0003 has
