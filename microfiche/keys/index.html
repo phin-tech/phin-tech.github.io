@@ -84,7 +84,7 @@
 <div class="layout">
   <nav class="side" aria-label="Microfiche docs">
     <h2>Microfiche</h2>
-    <p class="version">v0.8.13 · 2026-12-01</p>
+    <p class="version">v0.9.0 · 2026-12-01</p>
     <ul>
     
       <li><a href="../">Microfiche</a>
@@ -92,11 +92,11 @@
     
       <li><a href="../keys/" aria-current="page">Using Microfiche from the keyboard</a>
       
-        <ul class="toc"><li class="l2"><a href="#1-modes">1. Modes</a></li><li class="l2"><a href="#2-moving-around">2. Moving around</a></li><li class="l2"><a href="#3-editing">3. Editing</a></li><li class="l2"><a href="#4-selecting">4. Selecting</a></li><li class="l3"><a href="#41-text-objects">4.1 Text objects</a></li><li class="l3"><a href="#42-expanding-a-selection">4.2 Expanding a selection</a></li><li class="l2"><a href="#5-moving-items">5. Moving Items</a></li><li class="l3"><a href="#51-select-what-youre-moving">5.1 Select what you&#39;re moving</a></li><li class="l3"><a href="#52-move-it">5.2 Move it</a></li><li class="l3"><a href="#53-swap-with-a-neighbour">5.3 Swap with a neighbour</a></li><li class="l3"><a href="#54-placing-choose-a-spot-in-this-note">5.4 Placing: choose a spot in this Note</a></li><li class="l3"><a href="#55-refile-send-it-to-another-note-or-heading">5.5 Refile: send it to another Note or Heading</a></li><li class="l3"><a href="#56-changing-what-an-item-is">5.6 Changing what an Item is</a></li><li class="l2"><a href="#6-tasks-and-dates">6. Tasks and dates</a></li><li class="l2"><a href="#7-finding-things">7. Finding things</a></li><li class="l3"><a href="#71-writing-a-query">7.1 Writing a Query</a></li><li class="l2"><a href="#8-changing-the-view">8. Changing the view</a></li><li class="l3"><a href="#81-the-agent-sidebar">8.1 The Agent sidebar</a></li><li class="l3"><a href="#82-while-reading">8.2 While Reading</a></li><li class="l2"><a href="#9-files-and-windows">9. Files and windows</a></li><li class="l2"><a href="#10-version-control">10. Version control</a></li><li class="l2"><a href="#11-scripts">11. Scripts</a></li><li class="l2"><a href="#12-help">12. Help</a></li><li class="l2"><a href="#13-helix-keys-and-your-own">13. Helix keys, and your own</a></li></ul>
+        <ul class="toc"><li class="l2"><a href="#1-modes">1. Modes</a></li><li class="l2"><a href="#2-moving-around">2. Moving around</a></li><li class="l2"><a href="#3-editing">3. Editing</a></li><li class="l2"><a href="#4-selecting">4. Selecting</a></li><li class="l3"><a href="#41-text-objects">4.1 Text objects</a></li><li class="l3"><a href="#42-expanding-a-selection">4.2 Expanding a selection</a></li><li class="l2"><a href="#5-moving-items">5. Moving Items</a></li><li class="l3"><a href="#51-select-what-youre-moving">5.1 Select what you&#39;re moving</a></li><li class="l3"><a href="#52-move-it">5.2 Move it</a></li><li class="l3"><a href="#53-swap-with-a-neighbour">5.3 Swap with a neighbour</a></li><li class="l3"><a href="#54-placing-choose-a-spot-in-this-note">5.4 Placing: choose a spot in this Note</a></li><li class="l3"><a href="#55-refile-send-it-to-another-note-or-heading">5.5 Refile: send it to another Note or Heading</a></li><li class="l3"><a href="#56-changing-what-an-item-is">5.6 Changing what an Item is</a></li><li class="l2"><a href="#6-tasks-and-dates">6. Tasks and dates</a></li><li class="l2"><a href="#7-finding-things">7. Finding things</a></li><li class="l3"><a href="#71-writing-a-query">7.1 Writing a Query</a></li><li class="l2"><a href="#8-changing-the-view">8. Changing the view</a></li><li class="l3"><a href="#81-the-agent-sidebar">8.1 The Agent sidebar</a></li><li class="l3"><a href="#82-while-reading">8.2 While Reading</a></li><li class="l2"><a href="#9-files-and-windows">9. Files and windows</a></li><li class="l3"><a href="#91-panes-and-tabs">9.1 Panes and Tabs</a></li><li class="l2"><a href="#10-version-control">10. Version control</a></li><li class="l2"><a href="#11-scripts">11. Scripts</a></li><li class="l2"><a href="#12-help">12. Help</a></li><li class="l2"><a href="#13-helix-keys-and-your-own">13. Helix keys, and your own</a></li></ul>
       </li>
     
     </ul>
-    <a class="get" href="https://apps.phin.tech/Microfiche/Microfiche-0.8.13.zip">Download v0.8.13</a>
+    <a class="get" href="https://apps.phin.tech/Microfiche/Microfiche-0.9.0.zip">Download v0.9.0</a>
   </nav>
   <article>
     <h1>Using Microfiche from the keyboard</h1>
@@ -949,7 +949,7 @@ relative_line_numbers = true
 </tr>
 <tr>
 <td><code>cmd-shift-n</code>, <code>SPC w n</code>, <code>:new</code></td>
-<td>New window on the same folder, at its list of Notes, so Microfiche can sit in more than one Space. A Note is open in one window at a time: opening it from another brings the first forward. <code>cmd-q</code> closes every window, and one with unsaved changes stays open and says so</td>
+<td>New window on the same folder, at its list of Notes, so Microfiche can sit in more than one Space. A Note is open in one Tab of one window at a time: opening it from another brings the first forward. <code>cmd-q</code> closes every window, and a Tab with unsaved changes stays open and says so</td>
 </tr>
 <tr>
 <td><code>SPC f p</code>, <code>:e path</code></td>
@@ -965,23 +965,27 @@ relative_line_numbers = true
 </tr>
 <tr>
 <td><code>cmd-w</code>, <code>SPC w c</code></td>
-<td>Close the window</td>
+<td>Close the Tab, and the window with the last one</td>
 </tr>
 <tr>
 <td><code>cmd-m</code>, <code>SPC w m</code></td>
 <td>Minimize the window. <code>SPC w z</code> zooms it and <code>ctrl-cmd-f</code>, <code>SPC w f</code>, makes it full screen</td>
 </tr>
 <tr>
-<td><code>SPC q q</code>, <code>:q</code>, <code>cmd-q</code></td>
+<td><code>SPC q q</code>, <code>cmd-q</code></td>
 <td>Quit</td>
 </tr>
 <tr>
 <td><code>:wq</code>, <code>:x</code></td>
-<td>Save and quit</td>
+<td>Save and close the Tab, and the window with the last one</td>
 </tr>
 <tr>
-<td><code>SPC q Q</code>, <code>:q!</code></td>
-<td>Quit without saving</td>
+<td><code>SPC q Q</code></td>
+<td>Close the window without saving this Note. Other Tabs close too, but one with unsaved changes stays open</td>
+</tr>
+<tr>
+<td><code>:q!</code></td>
+<td>Close this Tab without saving, and the window with the last one</td>
 </tr>
 <tr>
 <td><code>cmd-,</code>, <code>SPC c s</code></td>
@@ -997,6 +1001,45 @@ relative_line_numbers = true
 </tr>
 </tbody>
 </table>
+<h3 id="91-panes-and-tabs">9.1 Panes and Tabs <a class="header-anchor" href="#91-panes-and-tabs">#</a></h3>
+<p>A window can show more than one Note. Split it into Panes, side by side or one above the other, and give any Pane Tabs. Splitting and opening a Tab list the folder's Notes to choose from, and <code>esc</code> leaves the new one empty.</p>
+<table>
+<thead>
+<tr>
+<th>Keys</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cmd-\</code>, <code>SPC w v</code>, <code>C-w v</code>, <code>:vs</code></td>
+<td>Split to the right. <code>:vs walks.fiche</code> opens that Note there</td>
+</tr>
+<tr>
+<td><code>SPC w s</code>, <code>C-w s</code>, <code>:sp</code></td>
+<td>Split below, in the same way</td>
+</tr>
+<tr>
+<td><code>cmd-t</code>, <code>SPC w t</code>, <code>:tabnew</code></td>
+<td>New Tab in this Pane, in the same way</td>
+</tr>
+<tr>
+<td><code>C-w h</code> <code>C-w j</code> <code>C-w k</code> <code>C-w l</code>, <code>SPC w h</code> and so on</td>
+<td>Go to the Pane to the left, below, above or to the right</td>
+</tr>
+<tr>
+<td><code>ctrl-tab</code> <code>ctrl-shift-tab</code>, <code>gt</code> <code>gT</code>, <code>SPC w ]</code> <code>SPC w [</code></td>
+<td>Next and previous Tab in this Pane. Helix has no <code>gt</code> or <code>gT</code></td>
+</tr>
+<tr>
+<td><code>cmd-w</code>, <code>C-w q</code>, <code>SPC w c</code>, <code>:q</code></td>
+<td>Close this Tab, and its Pane with the last one in it. <code>:q!</code> closes it without saving</td>
+</tr>
+</tbody>
+</table>
+<p>Drag a Tab to another Pane to move it there, to a Pane's edge to split it off, or along its own bar to reorder it. Drag the line between Panes to resize them. The <code>…</code> at the end of a bar splits, adds a Tab, zooms the Pane to fill the window and out again, or closes the Tab. A Tab with unsaved changes shows ● in place of its close button.</p>
+<p><code>C-w</code> and <code>gt</code> work in Normal mode and, except <code>gt</code>, while Reading. The rest work while typing too. The status bar, the Launcher, the Agent sidebar and anything else that opens over a Note are about the Tab in use, whose cursor is the bright one. A Note is open in one Tab at a time, so opening it again goes to that Tab. Following a Link there leaves this Tab as it is, and <code>C-o</code> doesn't come back.</p>
+<p>A Refile, an Archive, a pull, a change of Branch or a Task changed from the Agenda that would write a Note with unsaved changes in another Tab asks you to save it first.</p>
 <h2 id="10-version-control">10. Version control <a class="header-anchor" href="#10-version-control">#</a></h2>
 <table>
 <thead>
