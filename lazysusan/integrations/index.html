@@ -84,7 +84,7 @@
 <div class="layout">
   <nav class="side" aria-label="Lazy Susan docs">
     <h2>Lazy Susan</h2>
-    <p class="version">v0.0.3 · 2026-11-30</p>
+    <p class="version">v0.0.4 · 2026-12-01</p>
     <ul>
     
       <li><a href="../">Lazy Susan</a>
@@ -96,12 +96,14 @@
       </li>
     
     </ul>
-    <a class="get" href="https://apps.phin.tech/LazySusan/LazySusan-0.0.3.zip">Download v0.0.3</a>
+    <a class="get" href="https://apps.phin.tech/LazySusan/LazySusan-0.0.4.zip">Download v0.0.4</a>
   </nav>
   <article>
     <h1>Integrating another app with Lazy Susan</h1>
     <p>Another app (Cubicle, say) can add a group of its own commands to Lazy Susan, and can fill groups at run time with
 live data such as its workspaces. Nothing here needs Lazy Susan's code: an app writes JSON and opens a URL.</p>
+<p>(OmniWM has no way to do this itself, so Lazy Susan ships a tool for it: see &quot;OmniWM keys&quot; in the
+<a href="../README.md">README</a>.)</p>
 <h2 id="is-lazy-susan-installed">Is Lazy Susan installed? <a class="header-anchor" href="#is-lazy-susan-installed">#</a></h2>
 <p>Its bundle identifier is <code>tech.phin.LazySusan</code>:</p>
 <pre><code class="language-swift">let installed = NSWorkspace.shared.urlForApplication(withBundleIdentifier: &quot;tech.phin.LazySusan&quot;) != nil
