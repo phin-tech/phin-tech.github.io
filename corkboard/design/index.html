@@ -84,7 +84,7 @@
 <div class="layout">
   <nav class="side" aria-label="Corkboard docs">
     <h2>Corkboard</h2>
-    <p class="version">v0.2.10 · 2026-11-30</p>
+    <p class="version">v0.2.11 · 2026-12-01</p>
     <ul>
     
       <li><a href="../">Corkboard</a>
@@ -120,7 +120,7 @@
       </li>
     
     </ul>
-    <a class="get" href="https://apps.phin.tech/corkboard/corkboard-0.2.10.zip">Download v0.2.10</a>
+    <a class="get" href="https://apps.phin.tech/corkboard/corkboard-0.2.11.zip">Download v0.2.11</a>
   </nav>
   <article>
     <h1>Corkboard&#39;s design</h1>
@@ -199,11 +199,18 @@ Issue's fields as Fields (<code>state:[in-progress]</code>), and still where the
 <p><strong>Narrow mode</strong> (⇧⌘M) isn't a fourth mode: it hides whichever is underneath, and the sidebar, and shrinks the window to
 480 points around one Issue, with everything the preview can change. Leaving it gives the window its width back, and the
 next launch remembers. <code>j</code> <code>k</code> still move along the list, <code>g o</code> (Go to Issue…, the palette already at <code>#</code>) goes to any
-Issue, and ⇧T pins one as a tab across the top, which <code>⌃⇥</code> and <code>⌃⇧⇥</code> step through. Pins are kept in <code>state.toml</code>. An
+Issue, and its pins are tabs across its top. An
 Issue that leaves the list, as one marked done does, stays shown. Anything it has no room for (the list, a place, a
 mode, the Agent) leaves it first. It's something you choose, not something a narrow window does by itself. So that it
 can be that small, every main window may now be dragged down to 480 points, though the list is cramped
 well before that.</p>
+<p><strong>Pins</strong> are tabs under the list's header in every mode and place, and across the top of Narrow mode. ⇧T pins or
+unpins, as a row's right click does. Clicking a tab, or <code>⌃⇥</code> and <code>⌃⇧⇥</code>, shows its Issue in the
+preview, leaving the Stickies for Home first, since they have none. Every window shows the same pins, kept in
+<code>state.toml</code>.</p>
+<p><strong>The list's toolbar</strong> never runs past its column. Its buttons are named while there's room, become icons when there
+isn't, and give up the mode switch last, whose modes keep their keys and the View menu. The header measures what's at
+its left and how wide each size of toolbar draws, since the font and the language say how wide words are.</p>
 <h2 id="all-issues-and-home">All Issues and Home <a class="header-anchor" href="#all-issues-and-home">#</a></h2>
 <p>All Issues is the Local copy: your Teams' Issues, and whatever a search has brought. Every other view is a Saved
 Search over it, My Issues (<code>@me is:open</code>) among them, put there once and Home to start with. Home is what Corkboard
