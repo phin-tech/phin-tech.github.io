@@ -23,6 +23,15 @@ corkboard/adr/0007-notebooks-are-plain-file-accounts/index.html
 corkboard/adr/0008-a-notebook-keeps-stickies-beside-its-issues/index.html
 corkboard/design/index.html
 corkboard/index.html
+dottie/adr/0001-js-extensions/index.html
+dottie/adr/0002-traffic-flows/index.html
+dottie/adr/0003-capacity-metrics-gauges/index.html
+dottie/adr/0004-one-simulation-in-javascript/index.html
+dottie/adr/0005-named-palette-colors/index.html
+dottie/adr/0006-containers/index.html
+dottie/adr/0007-expressions-and-click-logic/index.html
+dottie/adr/0008-scenarios-that-unfold-with-time/index.html
+dottie/index.html
 index.html
 lazysusan/index.html
 lazysusan/integrations/index.html
