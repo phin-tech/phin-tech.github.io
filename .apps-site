@@ -21,6 +21,7 @@ corkboard/adr/0005-changes-reach-projects-and-milestones/index.html
 corkboard/adr/0006-stickies-are-files-not-issues/index.html
 corkboard/adr/0007-notebooks-are-plain-file-accounts/index.html
 corkboard/adr/0008-a-notebook-keeps-stickies-beside-its-issues/index.html
+corkboard/adr/0009-a-notebooks-comments-are-files-of-their-own/index.html
 corkboard/design/index.html
 corkboard/index.html
 dottie/adr/0001-js-extensions/index.html
