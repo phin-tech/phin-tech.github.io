@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Your team&#39;s servers and skills · Patchbay docs</title>
+<title>Your team&#39;s servers, skills, agents and instructions · Patchbay docs</title>
 <meta name="description" content="One place for your MCP servers and agent skills, shared with your team">
 <style>
   :root {
@@ -84,10 +84,16 @@
 <div class="layout">
   <nav class="side" aria-label="Patchbay docs">
     <h2>Patchbay</h2>
-    <p class="version">v0.3.1 · 2026-11-19</p>
+    <p class="version">v0.3.2 · 2026-12-15</p>
     <ul>
     
       <li><a href="../">Patchbay</a>
+      </li>
+    
+      <li><a href="../agents-and-instructions/">Your agents and instructions</a>
+      </li>
+    
+      <li><a href="../beyond-skills/">Beyond servers and skills</a>
       </li>
     
       <li><a href="../clients/">Your tools: clients and layouts</a>
@@ -99,20 +105,20 @@
       <li><a href="../skills/">Your skills</a>
       </li>
     
-      <li><a href="../teams/" aria-current="page">Your team&#39;s servers and skills</a>
+      <li><a href="../teams/" aria-current="page">Your team&#39;s servers, skills, agents and instructions</a>
       
         <ul class="toc"><li class="l2"><a href="#the-teams-repository">The team&#39;s repository</a></li><li class="l2"><a href="#subscribing">Subscribing</a></li><li class="l2"><a href="#changes">Changes</a></li><li class="l2"><a href="#a-litellm-proxy">A LiteLLM proxy</a></li><li class="l2"><a href="#from-a-terminal">From a terminal</a></li></ul>
       </li>
     
     </ul>
-    <a class="get" href="https://apps.phin.tech/patchbay/patchbay-0.3.1.zip">Download v0.3.1</a>
+    <a class="get" href="https://apps.phin.tech/patchbay/patchbay-0.3.2.zip">Download v0.3.2</a>
   </nav>
   <article>
-    <h1>Your team&#39;s servers and skills</h1>
+    <h1>Your team&#39;s servers, skills, agents and instructions</h1>
     <p>A team keeps its servers and skills in a git repository, in a <code>patchbay.toml</code> at its top. Each person subscribes to
 it, and Patchbay checks it for changes. Its servers run on your Mac with your own keys, and anything you add stays
 yours.</p>
-<p><img src="https://apps.phin.tech/patchbay/docs/media/team-changes.png?v=0.3.1" alt="A team's changes, waiting to be looked at" /></p>
+<p><img src="https://apps.phin.tech/patchbay/docs/media/team-changes.png?v=0.3.2" alt="A team's changes, waiting to be looked at" /></p>
 <h2 id="the-teams-repository">The team's repository <a class="header-anchor" href="#the-teams-repository">#</a></h2>
 <pre><code class="language-toml"># patchbay.toml, at the top of git.example.com/acme/patchbay-team
 [team]
@@ -137,13 +143,30 @@ enabled = false
 [skills]
 sources = [&quot;.&quot;, &quot;vercel-labs/agent-skills&quot;]   # &quot;.&quot; is this repository, with skills in skills/&lt;name&gt;/SKILL.md
 install = [&quot;code-review&quot;, &quot;web-design-guidelines&quot;]
+
+[agents]
+sources = [&quot;.&quot;]                                # agent definitions in agents/&lt;name&gt;.md
+install = [&quot;reviewer&quot;]
+
+[instructions]
+sources = [&quot;.&quot;]                                # instructions in rules/&lt;name&gt;.md
+install = [&quot;style&quot;]
 </code></pre>
 <p>The team decides what's on and what's only offered:</p>
 <ul>
-<li>A server is on for everyone unless the team writes <code>enabled = false</code>, which offers it instead. Anyone can switch
-either kind on or off for themselves. The switch is saved in their own <code>patchbay.toml</code>, never the team's.</li>
-<li>The skills named in <code>install</code> are installed when you subscribe, or when an update adds them. Any other skill in
-the team's <code>sources</code> is only offered. Add it from <strong>Skills ▸ Add Skills…</strong> with that source.</li>
+<li>
+<p>A server is on for everyone unless the team writes <code>enabled = false</code>, which offers it instead. Anyone can switch
+either kind on or off for themselves. The switch is saved in their own <code>patchbay.toml</code>, never the team's.</p>
+</li>
+<li>
+<p>The skills named in <code>install</code> are installed when you subscribe, or when an update adds them. Any other skill in
+the team's <code>sources</code> is only offered. Add it from <strong>Skills ▸ Add Skills…</strong> with that source.</p>
+</li>
+<li>
+<p><code>[agents]</code> and <code>[instructions]</code> work the same way: the names in <code>install</code> are written when you subscribe or an update
+adds them, into each tool's folder (see <a href="../agents-and-instructions/">Your agents and instructions</a>). One you wrote
+or edited yourself is left as it is, and a team dropping one never removes it.</p>
+</li>
 </ul>
 <p>To publish a change, push to the repository.</p>
 <h2 id="subscribing">Subscribing <a class="header-anchor" href="#subscribing">#</a></h2>

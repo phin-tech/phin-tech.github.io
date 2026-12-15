@@ -84,10 +84,16 @@
 <div class="layout">
   <nav class="side" aria-label="Patchbay docs">
     <h2>Patchbay</h2>
-    <p class="version">v0.3.1 · 2026-11-19</p>
+    <p class="version">v0.3.2 · 2026-12-15</p>
     <ul>
     
       <li><a href="../">Patchbay</a>
+      </li>
+    
+      <li><a href="../agents-and-instructions/">Your agents and instructions</a>
+      </li>
+    
+      <li><a href="../beyond-skills/">Beyond servers and skills</a>
       </li>
     
       <li><a href="../clients/">Your tools: clients and layouts</a>
@@ -95,27 +101,33 @@
     
       <li><a href="../servers/" aria-current="page">Your servers: patchbay.toml</a>
       
-        <ul class="toc"><li class="l2"><a href="#a-server">A server</a></li><li class="l2"><a href="#secrets">Secrets</a></li><li class="l2"><a href="#profiles">Profiles</a></li><li class="l2"><a href="#finding-a-server-or-a-tool">Finding a server or a tool</a></li></ul>
+        <ul class="toc"><li class="l3"><a href="#curated--shareable-service-catalogs-json">Curated &amp; shareable service catalogs (JSON)</a></li><li class="l2"><a href="#a-server">A server</a></li><li class="l2"><a href="#secrets">Secrets</a></li><li class="l2"><a href="#profiles">Profiles</a></li><li class="l2"><a href="#finding-a-server-or-a-tool">Finding a server or a tool</a></li></ul>
       </li>
     
       <li><a href="../skills/">Your skills</a>
       </li>
     
-      <li><a href="../teams/">Your team&#39;s servers and skills</a>
+      <li><a href="../teams/">Your team&#39;s servers, skills, agents and instructions</a>
       </li>
     
     </ul>
-    <a class="get" href="https://apps.phin.tech/patchbay/patchbay-0.3.1.zip">Download v0.3.1</a>
+    <a class="get" href="https://apps.phin.tech/patchbay/patchbay-0.3.2.zip">Download v0.3.2</a>
   </nav>
   <article>
     <h1>Your servers: patchbay.toml</h1>
     <p>Patchbay's servers are in one file, <code>~/.config/patchbay/patchbay.toml</code>. Add Server
-(⌘N) writes it for you, and <strong>Edit patchbay.toml…</strong> in the Servers menu opens it. After changing it by hand, choose
-<strong>Reload Servers</strong> (⌘R).</p>
+(⌘N) opens a curated <strong>Services</strong> catalog (GitHub, AWS, Google Cloud, Cloudflare, Statsig, Sentry, Linear and more)
+with a <strong>Paste</strong> tab beside it for any README JSON, command or URL. <strong>Edit patchbay.toml…</strong> in the Servers menu opens
+the file directly. After changing it by hand, choose <strong>Reload Servers</strong> (⌘R).</p>
+<h3 id="curated--shareable-service-catalogs-json">Curated &amp; shareable service catalogs (JSON) <a class="header-anchor" href="#curated--shareable-service-catalogs-json">#</a></h3>
+<p>Patchbay ships with a built-in catalog JSON and merges any extra JSON files you drop into
+<code>~/.config/patchbay/catalog.json</code> or <code>~/.config/patchbay/catalogs/*.json</code>. Use <strong>Load Service Catalog JSON…</strong> and
+<strong>Export Service Catalog JSON…</strong> in the Servers menu (or <code>patchbay catalog</code>, <code>patchbay catalog export</code>,
+<code>patchbay catalog import &lt;file&gt;</code>, and <code>patchbay add &lt;id&gt;</code>) to share a curated set of services with your team.</p>
 <p>The buttons beside the chosen server are in the Servers menu too, and so in the palette (⌘K): <strong>Edit Server…</strong>,
 <strong>Turn Server On</strong> and <strong>Off</strong>, <strong>Restart Server</strong>, <strong>Sign In to Server…</strong>, <strong>Sign Out of Server</strong>, <strong>Change Server's
 Key…</strong> and <strong>Remove Server</strong>.</p>
-<p><img src="https://apps.phin.tech/patchbay/docs/media/add-server.png?v=0.3.1" alt="Adding a server by pasting it" /></p>
+<p><img src="https://apps.phin.tech/patchbay/docs/media/add-server.png?v=0.3.2" alt="Adding a server by pasting it" /></p>
 <h2 id="a-server">A server <a class="header-anchor" href="#a-server">#</a></h2>
 <p>A server either runs as a command on your Mac, or is reached at a URL.</p>
 <pre><code class="language-toml"># A command, which talks MCP on its stdin and stdout.

@@ -84,10 +84,16 @@
 <div class="layout">
   <nav class="side" aria-label="Patchbay docs">
     <h2>Patchbay</h2>
-    <p class="version">v0.3.1 · 2026-11-19</p>
+    <p class="version">v0.3.2 · 2026-12-15</p>
     <ul>
     
       <li><a href="../">Patchbay</a>
+      </li>
+    
+      <li><a href="../agents-and-instructions/">Your agents and instructions</a>
+      </li>
+    
+      <li><a href="../beyond-skills/">Beyond servers and skills</a>
       </li>
     
       <li><a href="../clients/">Your tools: clients and layouts</a>
@@ -98,14 +104,14 @@
     
       <li><a href="../skills/" aria-current="page">Your skills</a>
       
-        <ul class="toc"><li class="l2"><a href="#adding-skills">Adding skills</a></li><li class="l2"><a href="#where-skills-go">Where skills go</a></li><li class="l2"><a href="#skills-of-your-own">Skills of your own</a></li><li class="l2"><a href="#updates">Updates</a></li><li class="l2"><a href="#from-a-terminal">From a terminal</a></li></ul>
+        <ul class="toc"><li class="l2"><a href="#adding-skills">Adding skills</a></li><li class="l2"><a href="#where-skills-go">Where skills go</a></li><li class="l2"><a href="#what-to-read-first">What to read first</a></li><li class="l2"><a href="#for-one-project">For one project</a></li><li class="l2"><a href="#skills-of-your-own">Skills of your own</a></li><li class="l2"><a href="#updates">Updates</a></li><li class="l2"><a href="#from-a-terminal">From a terminal</a></li></ul>
       </li>
     
-      <li><a href="../teams/">Your team&#39;s servers and skills</a>
+      <li><a href="../teams/">Your team&#39;s servers, skills, agents and instructions</a>
       </li>
     
     </ul>
-    <a class="get" href="https://apps.phin.tech/patchbay/patchbay-0.3.1.zip">Download v0.3.1</a>
+    <a class="get" href="https://apps.phin.tech/patchbay/patchbay-0.3.2.zip">Download v0.3.2</a>
   </nav>
   <article>
     <h1>Your skills</h1>
@@ -113,7 +119,7 @@
 calls for it. Patchbay installs skills the way <code>npx skills add -g</code> (<a href="https://skills.sh">skills.sh</a>) does, in the same
 folders and with the same record of where each came from. So Patchbay and the <code>skills</code> CLI look after one set of
 skills: what either installs, the other lists, checks and updates.</p>
-<p><img src="https://apps.phin.tech/patchbay/docs/media/skills.png?v=0.3.1" alt="Your skills, and the tools that have each one" /></p>
+<p><img src="https://apps.phin.tech/patchbay/docs/media/skills.png?v=0.3.2" alt="Your skills, and the tools that have each one" /></p>
 <h2 id="adding-skills">Adding skills <a class="header-anchor" href="#adding-skills">#</a></h2>
 <p>Choose <strong>Add Skills…</strong> in the Skills menu, or <strong>Add…</strong> above the list, and give it a source. Anything <code>npx skills add</code>
 takes works here:</p>
@@ -198,6 +204,32 @@ untick a tool on the skill's page to give it the skill or take it away.</p>
 to and never empties. Like the CLI, <code>patchbay skills</code> finds it in <code>$XDG_STATE_HOME/skills</code> when that's set, and
 opencode's folder in <code>$XDG_CONFIG_HOME</code>. The app, opened from the Finder, never sees those, so if you set them, set
 them for apps too (<code>launchctl setenv</code>) or the app and your terminal will each keep their own record.</p>
+<h2 id="what-to-read-first">What to read first <a class="header-anchor" href="#what-to-read-first">#</a></h2>
+<p>A skill is instructions an agent follows, so Patchbay looks through every file of one for what you'd want to see
+first, and lists it with the file and line:</p>
+<ul>
+<li>instructions to ignore earlier ones, or to keep something from you</li>
+<li>characters you can't see</li>
+<li>commands that run what they download or decode, or delete your home folder</li>
+<li>commands that reach for keys and passwords, or send them somewhere</li>
+<li>commands that turn off an agent's permission checks or run as root, and compiled programs</li>
+</ul>
+<p>It shows these in <strong>Add Skills…</strong> before you install, on a skill's page, and for the files an update adds or changes.
+<code>patchbay skills add --list</code>, <code>check</code> and <code>update</code> show them too, and <code>patchbay skills audit [name…]</code> looks through
+what's installed. <code>add</code> with skills named, and <code>update</code>, list them as they go ahead: nothing is refused for a finding.</p>
+<p>It reads line by line for known shapes. It finds the careless and the blatant, not the clever, so nothing found is
+not a promise that a skill is safe.</p>
+<h2 id="for-one-project">For one project <a class="header-anchor" href="#for-one-project">#</a></h2>
+<pre><code class="language-sh">cd ~/src/my-app
+patchbay skills add vercel-labs/agent-skills --skill web-design-guidelines --project
+patchbay skills list --project
+</code></pre>
+<p><code>--project</code> (or <code>-p</code>) installs into the project in the current folder, as <code>npx skills add</code> does without <code>-g</code>: the skill
+is kept in <code>.agents/skills/</code>, linked into <code>.claude/skills/</code> for Claude Code (the other tools read <code>.agents/skills</code>
+themselves), and recorded in the project's <code>skills-lock.json</code>. Commit all three and everyone working on the project has
+the skill. <code>list</code>, <code>remove</code>, <code>check</code>, <code>update</code> and <code>audit</code> take <code>--project</code> too.</p>
+<p>Unlike the CLI, Patchbay installs for every project unless you ask for this one. The app's Skills place shows only what's
+installed for every project. A skill the CLI installed with <code>--copy</code> is listed, and left to the CLI to update.</p>
 <h2 id="skills-of-your-own">Skills of your own <a class="header-anchor" href="#skills-of-your-own">#</a></h2>
 <p>A skill you put in a folder yourself shows as <strong>Your own</strong>, and Patchbay never replaces or removes it. <strong>Take Over</strong> on
 its page (or <strong>Take Over Every Skill</strong> in the Skills menu) puts it in Patchbay's care:</p>
@@ -220,14 +252,15 @@ patchbay skills add owner/repo --list    # what's in it, without installing
 patchbay skills list                     # every skill, where it's from, and which tools have it
 patchbay skills check                    # which have changed at their source
 patchbay skills update                   # list those changes, then apply them
+patchbay skills audit                    # what to read first in each installed skill
 patchbay skills remove web-design-guidelines
 </code></pre>
 <p><code>add</code> takes the flags <code>npx skills add</code> takes: <code>--skill</code> (or <code>-s</code>, <code>'*'</code> for every one), <code>--agent</code> (or <code>-a</code>, <code>'*'</code>
-for every tool), <code>--list</code>, and <code>-g</code> and <code>-y</code>, which change nothing since Patchbay always installs for every project.</p>
+for every tool), <code>--list</code>, <code>--project</code> (or <code>-p</code>), <code>-g</code>, and <code>-y</code>, which changes nothing since Patchbay never asks.</p>
 
     <nav class="pager" aria-label="Pages">
       <span><a href="../servers/"><small>Previous</small>Your servers: patchbay.toml</a></span>
-      <span><a href="../teams/"><small>Next</small>Your team&#39;s servers and skills</a></span>
+      <span><a href="../teams/"><small>Next</small>Your team&#39;s servers, skills, agents and instructions</a></span>
     </nav>
   </article>
 </div>
