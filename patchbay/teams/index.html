@@ -84,7 +84,7 @@
 <div class="layout">
   <nav class="side" aria-label="Patchbay docs">
     <h2>Patchbay</h2>
-    <p class="version">v0.3.2 · 2026-12-15</p>
+    <p class="version">v0.3.3 · 2026-12-15</p>
     <ul>
     
       <li><a href="../">Patchbay</a>
@@ -111,14 +111,14 @@
       </li>
     
     </ul>
-    <a class="get" href="https://apps.phin.tech/patchbay/patchbay-0.3.2.zip">Download v0.3.2</a>
+    <a class="get" href="https://apps.phin.tech/patchbay/patchbay-0.3.3.zip">Download v0.3.3</a>
   </nav>
   <article>
     <h1>Your team&#39;s servers, skills, agents and instructions</h1>
     <p>A team keeps its servers and skills in a git repository, in a <code>patchbay.toml</code> at its top. Each person subscribes to
 it, and Patchbay checks it for changes. Its servers run on your Mac with your own keys, and anything you add stays
 yours.</p>
-<p><img src="https://apps.phin.tech/patchbay/docs/media/team-changes.png?v=0.3.2" alt="A team's changes, waiting to be looked at" /></p>
+<p><img src="https://apps.phin.tech/patchbay/docs/media/team-changes.png?v=0.3.3" alt="A team's changes, waiting to be looked at" /></p>
 <h2 id="the-teams-repository">The team's repository <a class="header-anchor" href="#the-teams-repository">#</a></h2>
 <pre><code class="language-toml"># patchbay.toml, at the top of git.example.com/acme/patchbay-team
 [team]
@@ -219,7 +219,8 @@ patchbay teams litellm https://litellm.example.com --accept &lt;version&gt;   # 
 <p><code>PATCHBAY_LITELLM_KEY</code> gives the key without asking for it. <code>patchbay teams check</code> and <code>patchbay teams update</code>
 work for it as for any team, with the version shown in place of a commit.</p>
 <h2 id="from-a-terminal">From a terminal <a class="header-anchor" href="#from-a-terminal">#</a></h2>
-<pre><code class="language-sh">patchbay teams add git@git.example.com:acme/patchbay-team.git   # shows what it adds
+<pre><code class="language-sh">patchbay teams init [folder] [--name &lt;team&gt;]                    # start a new team repository
+patchbay teams add git@git.example.com:acme/patchbay-team.git   # shows what it adds
 patchbay teams add git@git.example.com:acme/patchbay-team.git --accept &lt;commit&gt;   # keeps it
 patchbay teams                                                  # every team, and the commit accepted
 patchbay teams check                                            # which teams have changed
